@@ -200,7 +200,9 @@ class RepositoryHardeningTests(unittest.TestCase):
         pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
         requirements = [Requirement(value) for value in pyproject["project"]["dependencies"]]
         urllib3 = next(value for value in requirements if value.name == "urllib3")
-        self.assertEqual(urllib3, Requirement("urllib3>=2.8.0,<3"))
+        self.assertNotIn(Version("2.8.0"), urllib3.specifier)
+        self.assertIn(Version("2.8.1"), urllib3.specifier)
+        self.assertEqual(urllib3, Requirement("urllib3>=2.8.1,<3"))
         lock = (ROOT / "requirements/action-py311-linux-x86_64.txt").read_text(encoding="utf-8")
         locked = next(entry for entry in locked_requirements(lock) if entry.startswith("urllib3=="))
         pin = Requirement(locked.split(" --hash=", 1)[0])
