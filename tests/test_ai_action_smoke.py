@@ -36,7 +36,7 @@ def test_loopback_launcher_proves_immutable_pr_before_and_after_eval_jobs(monkey
             "127.0.0.1:18765", f"127.0.0.1:{server.server_port}",
         ))
         env = dict(os.environ, PYTHONPATH=str(ROOT / "src"), GITHUB_ACTIONS="true",
-                   OMNI_API_KEY="synthetic-eval-token", OMNIFLOW_GITHUB_TOKEN="")  # pragma: allowlist secret
+                   OMNI_API_KEY="placeholder", OMNIFLOW_GITHUB_TOKEN="")
         launcher = str(consumer / ".fixture-bin/omniflow")
         route = subprocess.run(
             [launcher, "route", "--auto", "--config", str(policy), "--format", "github"],
